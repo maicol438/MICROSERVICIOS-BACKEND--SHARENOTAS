@@ -71,5 +71,23 @@ services:
       mysql:
         condition: service_healthy
 
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    container_name: microservicios-swagger
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      URLS: |
+        [
+          { "name": "Autenticacion", "url": "http://microservicios-auth:3000/api-docs.json" },
+          { "name": "Negocio",       "url": "http://microservicios-business:3001/api-docs.json" },
+          { "name": "Notas",         "url": "http://microservicios-notes:3006/api-docs.json" }
+        ]
+    depends_on:
+      - auth-service
+      - business-service
+      - notes-service
+
 volumes:
   mysql_data:

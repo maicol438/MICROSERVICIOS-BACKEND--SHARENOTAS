@@ -14,8 +14,13 @@ app.use(express.json());
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
+app.get('/api-docs.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/json');
+    res.send(swaggerSpec);
+});
+
 app.get('/', (req, res) => {
-    res.json({ service: 'Auth Service', status: 'running', docs: 'http://localhost:3000/api-docs' });
+    res.json({ service: 'Auth Service', status: 'running', docs: 'http://localhost:3003/api-docs' });
 });
 
 app.use('/api/auth', authRoutes);

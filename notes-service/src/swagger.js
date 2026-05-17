@@ -10,7 +10,7 @@ const options = {
     },
     servers: [
       {
-        url: 'http://localhost:3006',
+        url: 'http://localhost:3005',
         description: 'Servidor de desarrollo',
       },
     ],
