@@ -58,9 +58,9 @@ services:
     container_name: microservicios-notes
     restart: unless-stopped
     ports:
-      - "3005:3002"
+      - "3005:3006"
     environment:
-      PORT: 3002
+      PORT: 3006
       DB_HOST: mysql
       DB_PORT: 3306
       DB_USER: root

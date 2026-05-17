@@ -15,12 +15,12 @@ app.use(express.json());
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get('/', (req, res) => {
-    res.json({ service: 'Notes Service', status: 'running', docs: 'http://localhost:3002/api-docs' });
+    res.json({ service: 'Notes Service', status: 'running', docs: 'http://localhost:3006/api-docs' });
 });
 
 app.use('/api/notes', notesRoutes);
 
-const PORT = process.env.PORT || 3002;
+const PORT = process.env.PORT || 3006;
 const server = app.listen(PORT, () => {
     console.log(`📝 Servicio de Notas corriendo en http://localhost:${PORT}`);
 });
