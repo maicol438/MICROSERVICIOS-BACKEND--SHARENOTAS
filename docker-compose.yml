@@ -80,9 +80,9 @@ services:
     environment:
       URLS: |
         [
-          { "name": "Autenticacion", "url": "http://microservicios-auth:3000/api-docs.json" },
-          { "name": "Negocio",       "url": "http://microservicios-business:3001/api-docs.json" },
-          { "name": "Notas",         "url": "http://microservicios-notes:3006/api-docs.json" }
+          { "name": "Autenticacion", "url": "http://localhost:3003/api-docs.json" },
+          { "name": "Negocio",       "url": "http://localhost:3004/api-docs.json" },
+          { "name": "Notas",         "url": "http://localhost:3005/api-docs.json" }
         ]
     depends_on:
       - auth-service
