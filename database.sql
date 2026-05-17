@@ -27,3 +27,24 @@ CREATE TABLE IF NOT EXISTS business_items (
     created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- Tabla de Notas (para el microservicio notes-service)
+CREATE TABLE IF NOT EXISTS notes (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    user_id     INT          NOT NULL,
+    title       VARCHAR(200) NOT NULL,
+    content     TEXT         NOT NULL,
+    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Tabla de Notas Compartidas
+CREATE TABLE IF NOT EXISTS shared_notes (
+    id                  INT AUTO_INCREMENT PRIMARY KEY,
+    note_id             INT NOT NULL,
+    shared_with_user_id INT NOT NULL,
+    created_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE CASCADE,
+    FOREIGN KEY (shared_with_user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_share (note_id, shared_with_user_id)
+) ENGINE=InnoDB;

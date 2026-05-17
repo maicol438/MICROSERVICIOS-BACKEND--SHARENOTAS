@@ -53,5 +53,23 @@ services:
       mysql:
         condition: service_healthy
 
+  notes-service:
+    build: ./notes-service
+    container_name: microservicios-notes
+    restart: unless-stopped
+    ports:
+      - "3005:3002"
+    environment:
+      PORT: 3002
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASS: 12345
+      DB_NAME: microservicios_db
+      JWT_SECRET: ClaveSuperSecretaSenior123@
+    depends_on:
+      mysql:
+        condition: service_healthy
+
 volumes:
   mysql_data:
